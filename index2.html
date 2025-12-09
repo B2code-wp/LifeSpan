@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life Span Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        label {
+            font-size: 1.1em;
+        }
+        input[type="number"] {
+            padding: 10px;
+            margin: 10px 0;
+            width: 220px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 1.2em;
+            color: #34495e;
+            background: #eaf6fb;
+            padding: 16px 24px;
+            border-radius: 8px;
+            min-height: 40px;
+            max-width: 500px;
+            box-shadow: 0 2px 8px rgba(44,62,80,0.07);
+        }
+        .note {
+            color: #666;
+            font-size: 0.98em;
+            margin-top: 18px;
+            margin-bottom: 0;
+            max-width: 500px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="container">
+    <h1>Life Span Calculator</h1>
+    <p>Enter your age to find out how much time you have left until the average lifespan of 90 years.</p>
+    <label for="age">Your Age:</label>
+    <br>
+    <input id="age" placeholder="Enter Your Age" type="number" min="0" max="120">
+    <br>
+    <button id="btn-age" onclick="lifeSpan()">Click To Find Out</button>
+
+    </div>
+
+    <p class="note">Note: This is a simple calculator and does not take into account individual health, lifestyle, or other factors that can affect lifespan.</p>
+    <p class="note">Average lifespan is considered to be 90 years.</p>
+
+    <script>
+    function lifeSpan() {
+        const ageInput = document.getElementById("age").value.trim();
+        const age = parseInt(ageInput, 10);
+        const result = document.getElementById("result");
+
+        if (ageInput === "" || isNaN(age) || age < 0 || age > 120) {
+            result.textContent = "Please enter a valid age between 0 and 120.";
+            return;
+        }
+
+        if (age === 0) {
+            result.textContent = "You are just recently born. Be as curious as you can be!";
+            return;
+        }
+
+        if (age < 18) {
+            let timeLeft = 90 - age;
+            let days = timeLeft * 365;
+            let weeks = timeLeft * 52;
+            let months = timeLeft * 12;
+            result.innerHTML = `<strong>You are still a minor! Enjoy your childhood.</strong><br>
+                You still have so much life to live.<br>
+                <em>Your remaining span:</em> <b>${days.toLocaleString()}</b> days, <b>${weeks.toLocaleString()}</b> weeks, and <b>${months.toLocaleString()}</b> months left until the average lifespan of 90 years.`;
+            return;
+        }
+
+        if (age >= 90) {
+            result.textContent = "You have lived a long life! Enjoy your golden years!";
+            return;
+        }
+
+        let timeLeft = 90 - age;
+        let days = timeLeft * 365;
+        let weeks = timeLeft * 52;
+        let months = timeLeft * 12;
+
+        result.innerHTML = `You have <b>${days.toLocaleString()}</b> days, <b>${weeks.toLocaleString()}</b> weeks, and <b>${months.toLocaleString()}</b> months left until the average lifespan of 90 years.`;
+    }
+
+    // Optional: Allow Enter key to trigger calculation
+    document.getElementById("age").addEventListener("keydown", function(e) {
+        if (e.key === "Enter") {
+            lifeSpan();
+        }
+    });
+    </script>
+</body>
+</html>
